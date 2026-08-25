@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelMate - Premium Trip Planner</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <header class="navbar-container">
+        <nav class="navbar">
+            <a href="#" class="logo">
+                <i data-lucide="compass" class="logo-icon"></i>
+                <span>TravelMate</span>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="nav-link active">Home</a></li>
+                <li><a href="#destinations" class="nav-link">Destinations</a></li>
+                <li><a href="#planner" class="nav-link">Planner</a></li>
+                <li><a href="#saved-trips" class="nav-link">My Trips</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+                    <i data-lucide="moon" class="theme-icon moon-icon"></i>
+                    <i data-lucide="sun" class="theme-icon sun-icon" style="display: none;"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Navigation Menu">
+                    <i data-lucide="menu" class="menu-icon"></i>
+                    <i data-lucide="x" class="close-icon" style="display: none;"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Drawer Navigation -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <ul class="drawer-links">
+            <li><a href="#" class="drawer-link">Home</a></li>
+            <li><a href="#destinations" class="drawer-link">Destinations</a></li>
+            <li><a href="#planner" class="drawer-link">Planner</a></li>
+            <li><a href="#saved-trips" class="drawer-link">My Trips</a></li>
+            <li><a href="#contact" class="drawer-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-bg" style="background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('assets/hero.jpg');"></div>
+            <div class="hero-content">
+                <span class="hero-tagline">Plan. Budget. Explore.</span>
+                <h1 class="hero-title animate-title">Your Next Adventure <span class="gradient-text">Awaits</span></h1>
+                <p class="hero-subtitle">Create fully customized day-by-day itineraries, track your expenses, and save your dream trips all in one premium workspace.</p>
+                
+                <!-- Search Bar Container -->
+                <div class="search-wrapper glass-container">
+                    <div class="search-input-group">
+                        <i data-lucide="map-pin" class="search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Where do you want to go? (e.g., Paris, Tokyo, Bali...)" autocomplete="off">
+                        <button id="searchBtn" class="btn btn-primary search-btn">
+                            <span>Search</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                    <!-- Suggestions Dropdown -->
+                    <div class="suggestions-dropdown" id="suggestionsDropdown" style="display: none;"></div>
+                </div>
+
+                <div class="popular-tags">
+                    <span class="tag-label">Popular:</span>
+                    <button class="popular-tag-btn">Paris</button>
+                    <button class="popular-tag-btn">Tokyo</button>
+                    <button class="popular-tag-btn">Bali</button>
+                    <button class="popular-tag-btn">Rome</button>
+                </div>
+            </div>
+            <div class="scroll-down">
+                <a href="#destinations" aria-label="Scroll Down">
+                    <i data-lucide="chevron-down" class="bounce"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Featured Destinations -->
+        <section id="destinations" class="section container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">Curated Collections</span>
+                    <h2 class="section-title">Featured Destinations</h2>
+                </div>
+                <p class="section-desc">Handpicked destinations to spark your wanderlust. Click a destination to immediately load it into your trip planner.</p>
+            </div>
+
+            <div class="destinations-grid">
+                <!-- Card 1: Tokyo -->
+                <div class="destination-card" data-destination="Tokyo">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?q=80&w=600&auto=format&fit=crop" alt="Tokyo, Japan" loading="lazy">
+                        <span class="card-badge">Culture & Tech</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-rating"><i data-lucide="star"></i> 4.9</span>
+                            <span class="card-cost">$$$</span>
+                        </div>
+                        <h3 class="card-title">Tokyo, Japan</h3>
+                        <p class="card-text">Experience the neon lights, ancient shrines, and incredible culinary adventures in Tokyo.</p>
+                        <button class="btn btn-card">Plan Trip <i data-lucide="calendar"></i></button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Paris -->
+                <div class="destination-card" data-destination="Paris">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=600&auto=format&fit=crop" alt="Paris, France" loading="lazy">
+                        <span class="card-badge">Romantic</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-rating"><i data-lucide="star"></i> 4.8</span>
+                            <span class="card-cost">$$$</span>
+                        </div>
+                        <h3 class="card-title">Paris, France</h3>
+                        <p class="card-text">Stroll down the Seine, visit world-class cafes, and view art at the Louvre in the city of lights.</p>
+                        <button class="btn btn-card">Plan Trip <i data-lucide="calendar"></i></button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Bali -->
+                <div class="destination-card" data-destination="Bali">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?q=80&w=600&auto=format&fit=crop" alt="Bali, Indonesia" loading="lazy">
+                        <span class="card-badge">Tropical Escape</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-rating"><i data-lucide="star"></i> 4.7</span>
+                            <span class="card-cost">$$</span>
+                        </div>
+                        <h3 class="card-title">Bali, Indonesia</h3>
+                        <p class="card-text">Relax on golden beaches, explore tropical forests, and dive into vibrant cultural heritage.</p>
+                        <button class="btn btn-card">Plan Trip <i data-lucide="calendar"></i></button>
+                    </div>
+                </div>
+
+                <!-- Card 4: Rome -->
+                <div class="destination-card" data-destination="Rome">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?q=80&w=600&auto=format&fit=crop" alt="Rome, Italy" loading="lazy">
+                        <span class="card-badge">Historical</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-rating"><i data-lucide="star"></i> 4.8</span>
+                            <span class="card-cost">$$</span>
+                        </div>
+                        <h3 class="card-title">Rome, Italy</h3>
+                        <p class="card-text">Explore monumental historical architecture like the Colosseum, Vatican, and eat artisanal pasta.</p>
+                        <button class="btn btn-card">Plan Trip <i data-lucide="calendar"></i></button>
+                    </div>
+                </div>
+
+                <!-- Card 5: New York -->
+                <div class="destination-card" data-destination="New York">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?q=80&w=600&auto=format&fit=crop" alt="New York, USA" loading="lazy">
+                        <span class="card-badge">Metropolis</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-rating"><i data-lucide="star"></i> 4.6</span>
+                            <span class="card-cost">$$$$</span>
+                        </div>
+                        <h3 class="card-title">New York, USA</h3>
+                        <p class="card-text">Experience Times Square, high-energy Broadway, central park walks, and skyline views.</p>
+                        <button class="btn btn-card">Plan Trip <i data-lucide="calendar"></i></button>
+                    </div>
+                </div>
+
+                <!-- Card 6: Sydney -->
+                <div class="destination-card" data-destination="Sydney">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?q=80&w=600&auto=format&fit=crop" alt="Sydney, Australia" loading="lazy">
+                        <span class="card-badge">Coastal Vibe</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="card-rating"><i data-lucide="star"></i> 4.7</span>
+                            <span class="card-cost">$$$</span>
+                        </div>
+                        <h3 class="card-title">Sydney, Australia</h3>
+                        <p class="card-text">Visit the iconic Opera House, sunbathe on Bondi Beach, and enjoy the beautiful harbor.</p>
+                        <button class="btn btn-card">Plan Trip <i data-lucide="calendar"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trip Planner & Budget Calculator Application -->
+        <section id="planner" class="section bg-light-gradient">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-tag">Interactive Workspace</span>
+                    <h2 class="section-title">Design Your Perfect Trip</h2>
+                    <p class="section-desc max-w-600">Customize your destination, duration, companions, style, and travel budget to instantly generate a day-wise itinerary.</p>
+                </div>
+
+                <div class="planner-layout">
+                    <!-- Column 1: Planner Form -->
+                    <div class="planner-card glass-container">
+                        <div class="planner-card-header">
+                            <i data-lucide="settings" class="header-icon"></i>
+                            <h3>Trip Specifications</h3>
+                        </div>
+                        <form id="tripForm" class="planner-form">
+                            <!-- Destination Input -->
+                            <div class="form-group">
+                                <label for="plannerDestination"><i data-lucide="map-pin"></i> Destination</label>
+                                <div class="input-relative">
+                                    <input type="text" id="plannerDestination" required placeholder="Choose a destination (e.g. Tokyo, Paris, Bali...)">
+                                    <div class="suggestions-dropdown" id="plannerSuggestions" style="display: none;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Dates Picker Row -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="startDate"><i data-lucide="calendar-days"></i> Start Date</label>
+                                    <input type="date" id="startDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="endDate"><i data-lucide="calendar-check"></i> End Date</label>
+                                    <input type="date" id="endDate" required>
+                                </div>
+                            </div>
+
+                            <!-- Travelers Size -->
+                            <div class="form-group">
+                                <label for="groupSize"><i data-lucide="users"></i> Travel Group Size</label>
+                                <select id="groupSize" required>
+                                    <option value="1">Solo Traveler</option>
+                                    <option value="2">Couple (2 People)</option>
+                                    <option value="4">Family (3 - 5 People)</option>
+                                    <option value="8">Large Group (6+ People)</option>
+                                </select>
+                            </div>
+
+                            <!-- Accommodation Level -->
+                            <div class="form-group">
+                                <label><i data-lucide="home"></i> Accommodation Level</label>
+                                <div class="radio-card-group">
+                                    <label class="radio-card active">
+                                        <input type="radio" name="accommodation" value="budget" checked>
+                                        <div class="radio-content">
+                                            <span class="radio-title">Budget</span>
+                                            <span class="radio-subtitle">Hostels / Homestays</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="accommodation" value="midrange">
+                                        <div class="radio-content">
+                                            <span class="radio-title">Mid-Range</span>
+                                            <span class="radio-subtitle">Boutique / Standard Hotel</span>
+                                        </div>
+                                    </label>
+                                    <label class="radio-card">
+                                        <input type="radio" name="accommodation" value="luxury">
+                                        <div class="radio-content">
+                                            <span class="radio-title">Luxury</span>
+                                            <span class="radio-subtitle">5-Star Hotel & Resorts</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Trip Style (Multi-select) -->
+                            <div class="form-group">
+                                <label><i data-lucide="sparkles"></i> Activity Preferences (Select all that apply)</label>
+                                <div class="preference-tags" id="preferenceTags">
+                                    <button type="button" class="pref-tag-btn active" data-pref="Adventure">Adventure</button>
+                                    <button type="button" class="pref-tag-btn active" data-pref="Relaxation">Relaxation</button>
+                                    <button type="button" class="pref-tag-btn" data-pref="Foodie">Foodie</button>
+                                    <button type="button" class="pref-tag-btn" data-pref="Culture">Culture</button>
+                                    <button type="button" class="pref-tag-btn" data-pref="Nature">Nature</button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block submit-btn">
+                                <span>Generate Custom Itinerary</span>
+                                <i data-lucide="wand-2"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Column 2: Budget Calculator -->
+                    <div class="budget-card glass-container">
+                        <div class="planner-card-header">
+                            <i data-lucide="wallet" class="header-icon"></i>
+                            <h3>Live Budget Estimator</h3>
+                        </div>
+                        
+                        <div class="budget-calculator">
+                            <div class="budget-total-panel">
+                                <span class="total-label">Estimated Total Expense</span>
+                                <h2 class="total-amount" id="totalAmount">$0</h2>
+                                <span class="per-person-label" id="perPersonAmount">($0 per person)</span>
+                            </div>
+
+                            <div class="budget-sliders">
+                                <!-- Flight Cost Slider -->
+                                <div class="slider-group">
+                                    <div class="slider-info">
+                                        <label for="flightSlider"><i data-lucide="plane"></i> Flights (Total round-trip)</label>
+                                        <span class="slider-val" id="flightVal">$400</span>
+                                    </div>
+                                    <input type="range" id="flightSlider" min="0" max="3000" step="50" value="400">
+                                </div>
+
+                                <!-- Lodging Estimator (Auto or Override) -->
+                                <div class="slider-group">
+                                    <div class="slider-info">
+                                        <label for="lodgingSlider"><i data-lucide="hotel"></i> Lodging (Per night)</label>
+                                        <span class="slider-val" id="lodgingVal">$50</span>
+                                    </div>
+                                    <input type="range" id="lodgingSlider" min="10" max="1000" step="10" value="50">
+                                </div>
+
+                                <!-- Food Budget Slider -->
+                                <div class="slider-group">
+                                    <div class="slider-info">
+                                        <label for="foodSlider"><i data-lucide="utensils"></i> Food (Per day/person)</label>
+                                        <span class="slider-val" id="foodVal">$30</span>
+                                    </div>
+                                    <input type="range" id="foodSlider" min="10" max="250" step="5" value="30">
+                                </div>
+
+                                <!-- Entertainment/Activities Slider -->
+                                <div class="slider-group">
+                                    <div class="slider-info">
+                                        <label for="activitiesSlider"><i data-lucide="tickets"></i> Activities (Per day/person)</label>
+                                        <span class="slider-val" id="activitiesVal">$25</span>
+                                    </div>
+                                    <input type="range" id="activitiesSlider" min="0" max="200" step="5" value="25">
+                                </div>
+
+                                <!-- Miscellaneous/Shopping Slider -->
+                                <div class="slider-group">
+                                    <div class="slider-info">
+                                        <label for="shoppingSlider"><i data-lucide="shopping-bag"></i> Shopping & Extras (Total)</label>
+                                        <span class="slider-val" id="shoppingVal">$100</span>
+                                    </div>
+                                    <input type="range" id="shoppingSlider" min="0" max="1000" step="25" value="100">
+                                </div>
+                            </div>
+
+                            <!-- Budget Visual Breakdown Chart -->
+                            <div class="budget-chart-container">
+                                <h4>Expense Distribution</h4>
+                                <div class="progress-bar-stack" id="progressBarStack">
+                                    <div class="bar-segment flights" style="width: 20%;" title="Flights"></div>
+                                    <div class="bar-segment lodging" style="width: 30%;" title="Lodging"></div>
+                                    <div class="bar-segment food" style="width: 25%;" title="Food"></div>
+                                    <div class="bar-segment activities" style="width: 15%;" title="Activities"></div>
+                                    <div class="bar-segment shopping" style="width: 10%;" title="Shopping"></div>
+                                </div>
+                                <div class="chart-legend">
+                                    <span class="legend-item"><span class="legend-color flights"></span>Flights</span>
+                                    <span class="legend-item"><span class="legend-color lodging"></span>Lodging</span>
+                                    <span class="legend-item"><span class="legend-color food"></span>Food</span>
+                                    <span class="legend-item"><span class="legend-color activities"></span>Activities</span>
+                                    <span class="legend-item"><span class="legend-color shopping"></span>Shopping</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day-wise Itinerary Display Section -->
+                <div class="itinerary-display-wrapper" id="itinerarySection" style="display: none;">
+                    <hr class="section-divider">
+                    <div class="itinerary-card glass-container animate-fade-in">
+                        <div class="itinerary-header">
+                            <div class="itinerary-title-area">
+                                <span class="itinerary-badge" id="itineraryBadge">Tokyo Adventure</span>
+                                <h3 id="itineraryMainHeading">Your Generated Itinerary</h3>
+                                <p class="itinerary-dates" id="itineraryDateRange"><i data-lucide="calendar"></i> Oct 12 - Oct 17 (5 Days)</p>
+                            </div>
+                            <div class="itinerary-actions">
+                                <button class="btn btn-secondary btn-icon-only" id="saveTripBtn" title="Save Trip to My Trips">
+                                    <i data-lucide="bookmark"></i>
+                                    <span>Save Plan</span>
+                                </button>
+                                <button class="btn btn-secondary btn-icon-only" id="printTripBtn" title="Print/Export Itinerary">
+                                    <i data-lucide="printer"></i>
+                                    <span>Print/PDF</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Days Timeline Container -->
+                        <div class="days-timeline" id="daysTimeline">
+                            <!-- Days will be generated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Saved Trips Section -->
+        <section id="saved-trips" class="section container">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">Your Vault</span>
+                    <h2 class="section-title">Saved Itineraries</h2>
+                </div>
+                <p class="section-desc">Access, review, or clear your previously compiled trip plans. Safely stored on your device using Local Storage.</p>
+            </div>
+
+            <!-- Empty State -->
+            <div class="saved-trips-empty glass-container" id="savedTripsEmpty">
+                <i data-lucide="folder-open" class="empty-icon"></i>
+                <h3>No saved trips yet</h3>
+                <p>Configure details in the Trip Planner and click "Save Plan" to store your customized adventure.</p>
+                <a href="#planner" class="btn btn-primary">Start Planning Now</a>
+            </div>
+
+            <!-- Saved Trips Grid -->
+            <div class="saved-trips-grid" id="savedTripsGrid" style="display: none;">
+                <!-- Cards injected via JS -->
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section bg-light-gradient">
+            <div class="container max-w-800">
+                <div class="contact-card glass-container">
+                    <div class="contact-grid">
+                        <div class="contact-info-panel">
+                            <h3>Let's Connect</h3>
+                            <p>Have questions about TravelMate or planning features? Drop us a message, and we'll reply within 24 hours.</p>
+                            
+                            <div class="contact-details">
+                                <div class="contact-detail-item">
+                                    <i data-lucide="mail"></i>
+                                    <div>
+                                        <h4>Email</h4>
+                                        <p>support@travelmate.com</p>
+                                    </div>
+                                </div>
+                                <div class="contact-detail-item">
+                                    <i data-lucide="phone"></i>
+                                    <div>
+                                        <h4>Phone</h4>
+                                        <p>+1 (555) 019-2834</p>
+                                    </div>
+                                </div>
+                                <div class="contact-detail-item">
+                                    <i data-lucide="globe"></i>
+                                    <div>
+                                        <h4>HQ Location</h4>
+                                        <p>San Francisco, CA, USA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-form-panel">
+                            <form id="contactForm">
+                                <div class="form-group">
+                                    <label for="contactName">Name</label>
+                                    <input type="text" id="contactName" required placeholder="John Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail">Email</label>
+                                    <input type="email" id="contactEmail" required placeholder="john@example.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactMessage">Message</label>
+                                    <textarea id="contactMessage" rows="4" required placeholder="Tell us how we can help..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block submit-btn" id="contactSubmitBtn">
+                                    <span>Send Message</span>
+                                    <i data-lucide="send"></i>
+                                </button>
+                            </form>
+                            <!-- Success State -->
+                            <div class="form-success-state" id="contactSuccessState" style="display: none;">
+                                <div class="success-icon-wrapper">
+                                    <i data-lucide="check-circle-2"></i>
+                                </div>
+                                <h3>Thank you!</h3>
+                                <p>Your message has been sent successfully. We will get back to you shortly.</p>
+                                <button class="btn btn-secondary" id="contactResetBtn">Send Another Message</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i data-lucide="compass" class="logo-icon"></i>
+                    <span>TravelMate</span>
+                </a>
+                <p>Crafting custom adventures with premium design and data privacy. Your travels, stored securely on your browser.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#destinations">Destinations</a></li>
+                    <li><a href="#planner">Trip Planner</a></li>
+                    <li><a href="#saved-trips">My Trips</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" aria-label="Linkedin"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; 2026 TravelMate. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide Icons on document load
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
